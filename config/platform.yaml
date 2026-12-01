@@ -1,0 +1,45 @@
+# What the platform knows or assumes. Read by ror.core. Everything here is a setting, not a result.
+
+policy:                         # mirrors the help-centre articles in help_centre/
+  report_window_days: 2         # days after delivery (or the "should have arrived" notice) to report an issue
+  ship_deadline_business_days: 5
+  lost_no_scan_days: 6          # tracking silent this long: the parcel counts as possibly lost
+  tracking_delay_hours: 48
+
+intent:
+  min_confidence: 0.55          # below this the assistant asks one clarifying question
+  max_clarifications: 1
+
+retrieval:
+  k: 3
+  rrf_k: 60
+  svd_dims: 96                  # dense character-n-gram (LSA) embeddings
+
+gate:                           # risk control per side-effect action (Learn then Test, fixed-sequence)
+  alpha:                        # tolerated share of eligible contacts where the bot acts and is wrong
+    refund: 0.02
+    cancel_refund: 0.03
+    open_return: 0.05
+  delta: 0.10                   # the guarantee holds with probability at least 1 - delta
+  calibration_share: 0.35
+  grid: 200
+
+drift:                          # carrier tracking monitor
+  stale_hours: 48
+  baseline_days: 14
+  z_alert: 4.0
+  clear_days: 2
+
+guard:
+  max_repairs: 2
+  max_reply_chars: 900
+
+costs_eur:                      # assumptions used to price outcomes; change them and re-run
+  human_contact: 3.40
+  llm_per_1k_tokens: 0.0025
+  return_shipping: 4.50
+  wrong_cancel: 6.00            # seller already shipped: label, parcel back, seller time
+
+human_queue:
+  median_wait_hours: 5.0
+  sigma: 0.7

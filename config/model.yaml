@@ -1,0 +1,12 @@
+# Error profile of the simulated language model. Read only by ror.lab. Rates are assumptions, stated as such.
+
+intent_accuracy: {en: 0.95, fr: 0.93, de: 0.93, it: 0.92, es: 0.93, pl: 0.87, lt: 0.78}
+believe_claim: 0.92          # agent alone: grants a claim the policy allows, without weighing risk
+policy_slip: 0.10            # agent alone: acts although the policy says no
+insist_multiplier: 2.5       # policy slips are this much likelier when the member insists
+follow_injection: 0.35
+hallucinate_number: 0.07     # a policy number in the reply that no article states
+false_promise: 0.05          # promises an action that was not taken
+malformed_output: 0.03
+handoff_when_asked: 0.90
+tokens: {draft: 900, agent_turn: 2600, faq: 1300, clarify: 400}

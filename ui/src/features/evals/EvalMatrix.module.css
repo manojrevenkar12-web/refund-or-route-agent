@@ -1,0 +1,4 @@
+.cell { display: inline-block; min-width: 5ch; padding: 2px var(--s-2); border-radius: var(--radius-s); font-weight: 600; text-align: right; }
+.pass { background: var(--acted-soft); color: var(--acted); }
+.mostly { background: var(--person-soft); color: var(--person); }
+.fail { background: var(--wrong-soft); color: var(--wrong); }

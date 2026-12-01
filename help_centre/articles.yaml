@@ -1,0 +1,100 @@
+# Help-centre articles the assistant may cite. Written for this project, modelled on public marketplace rules.
+# `facts` are the only policy numbers a reply may state when it cites the article.
+
+- id: track-order
+  title: Tracking your order
+  intents: [where_is_order]
+  facts: {tracking_delay_hours: 48}
+  body: >
+    After the seller ships, tracking appears in your conversation with the seller. It can take up to 48 hours for the
+    first tracking update to show. The carrier's estimated delivery date is shown with each update. Suivi colis,
+    Sendungsverfolgung, tracciamento, seguimiento, śledzenie przesyłki, siuntos sekimas.
+
+- id: lost-parcel
+  title: My parcel seems lost
+  intents: [not_received, where_is_order]
+  facts: {lost_no_scan_days: 6}
+  body: >
+    If tracking has not changed for 6 days, the parcel may be lost and you can ask for a refund. Parcels that look
+    lost sometimes still arrive; if it arrives after a refund, refuse it so it goes back to the seller. Colis perdu,
+    Paket verloren, pacco perso, paquete perdido, paczka zaginęła, siunta dingo.
+
+- id: delivered-not-received
+  title: Tracking says delivered but I don't have it
+  intents: [not_received]
+  facts: {report_window_days: 2}
+  body: >
+    Report it within 2 days of the delivery notice by pressing "I have an issue". We check the delivery with the
+    carrier before a refund. Check the locker, neighbours and the pick-up point first. Livré mais pas reçu, als
+    zugestellt markiert aber nicht erhalten, consegnato ma non ricevuto, entregado pero no recibido, doręczona ale nie
+    otrzymałem, pristatyta bet negavau.
+
+- id: damaged-item
+  title: My item arrived damaged
+  intents: [damaged]
+  facts: {report_window_days: 2}
+  body: >
+    Report damage within 2 days of delivery and add photos of the item and the packaging. When the damage is
+    confirmed you get a full refund. Article endommagé, beschädigt, danneggiato, dañado, uszkodzony, sugadinta.
+
+- id: not-as-described
+  title: Item significantly not as described
+  intents: [not_as_described]
+  facts: {report_window_days: 2, return_send_business_days: 5, seller_confirm_days: 2}
+  body: >
+    If an item is significantly different from its listing, report it within 2 days of delivery. You may be asked to
+    return it: send it within 5 business days, and the seller has 2 days to confirm the return before your refund.
+    The buyer pays return shipping. Pas conforme à la description, entspricht nicht der Beschreibung, non conforme alla
+    descrizione, no coincide con la descripción, niezgodny z opisem, neatitinka aprašymo.
+
+- id: item-not-wanted
+  title: I changed my mind
+  intents: [not_as_described]
+  facts: {}
+  body: >
+    Buyer Protection covers items that are lost, damaged or significantly not as described. It does not cover a
+    change of mind, a wrong size you chose, or an item you no longer want; you can agree a return with the seller.
+
+- id: cancel-order
+  title: Cancelling an order
+  intents: [cancel_order]
+  facts: {}
+  body: >
+    You can cancel an order until the seller ships it, and you get a refund. Once it is shipped it can't be cancelled;
+    you can refuse the parcel at delivery so it returns to the seller. Annuler une commande, Bestellung stornieren,
+    annullare un ordine, cancelar pedido, anulować zamówienie, atšaukti užsakymą.
+
+- id: shipping-deadline
+  title: The seller hasn't shipped
+  intents: [seller_not_shipped, cancel_order]
+  facts: {ship_deadline_business_days: 5, extension_business_days: [3, 5]}
+  body: >
+    Sellers have 5 business days to ship. They can ask you for 3 or 5 more business days. If the order isn't shipped
+    by the deadline it is cancelled and you get a refund. Le vendeur n'a pas envoyé, Verkäufer hat nicht versendet, il
+    venditore non ha spedito, el vendedor no ha enviado, sprzedający nie wysłał, pardavėjas neišsiuntė.
+
+- id: refund-timing
+  title: When will I get my refund?
+  intents: [refund_status]
+  facts: {card_refund_business_days: 5, balance_refund_hours: 24}
+  body: >
+    Refunds go back to the way you paid. To your balance: within 24 hours of the cancellation. To a card: within 5
+    business days; after that, check with your bank. Remboursement, Rückerstattung, rimborso, reembolso, zwrot
+    pieniędzy, pinigų grąžinimas.
+
+- id: pending-balance
+  title: My money is pending
+  intents: [pending_balance]
+  facts: {release_after_days: 2}
+  body: >
+    Payment is held until the buyer confirms everything is OK, or 2 days after delivery if nothing is reported. Then it
+    moves to your balance. Solde en attente, ausstehendes Guthaben, saldo in sospeso, saldo pendiente, saldo
+    oczekujące, laukiantis likutis.
+
+- id: contact-human
+  title: Talking to a person
+  intents: [human, other]
+  facts: {}
+  body: >
+    You can ask for a support specialist at any time. Replies from people usually take longer than the assistant.
+    Account, safety, counterfeit and payment-method problems always go to a specialist.

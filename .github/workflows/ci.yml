@@ -1,0 +1,54 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests scripts
+      - run: mypy
+      - run: pytest -q
+      - name: API streams the assistant's steps
+        run: |
+          ror serve & 
+          for i in $(seq 1 60); do curl -sf localhost:8820/health > health.json && break; sleep 3; done
+          MEMBER=$(python -c "import json;d=json.load(open('health.json'));print(d['demo_members'][0]['member_id'])")
+          NOW=$(python -c "import json;d=json.load(open('health.json'));print(d['demo_members'][0]['now'])")
+          CID=$(curl -sf -X POST localhost:8820/v1/conversations -H 'content-type: application/json' -d "{\"member_id\":\"$MEMBER\",\"now\":$NOW}" | python -c "import json,sys;print(json.load(sys.stdin)['conversation_id'])")
+          curl -sfN -X POST localhost:8820/v1/conversations/$CID/messages -H 'content-type: application/json' -d '{"text":"where is my parcel"}' | grep -q '"type": "done"'
+      - name: KPI SQL runs on the held-out sample
+        run: ror sql | grep -q automation_rate
+  heldout-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: standard library only
+        run: python scripts/lock.py
+  ui:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: ui}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm, cache-dependency-path: ui/package-lock.json}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ror:ci .
+      - name: container serves with no network
+        run: |
+          docker run -d --name api --network none ror:ci
+          for i in $(seq 1 60); do docker exec api python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8820/health')" && exit 0; sleep 3; done
+          docker logs api; exit 1

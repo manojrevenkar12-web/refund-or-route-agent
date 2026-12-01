@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+ui/node_modules/
+ui/dist/
+ui/tsconfig.tsbuildinfo
+reports/dev_quick*
+reports/devtest*

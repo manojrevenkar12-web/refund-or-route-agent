@@ -1,0 +1,7 @@
+.fig { margin: 0; display: grid; gap: var(--s-2); }
+.fig svg { width: 100%; height: auto; overflow: visible; }
+.fig figcaption { color: var(--ink-3); font-size: var(--fs-s); }
+.label { font-size: 13px; fill: var(--ink); }
+.value { font-size: 12px; fill: var(--ink); font-weight: 600; }
+.axis { font-size: 11px; fill: var(--ink-3); }
+.swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin: 0 4px 0 6px; vertical-align: middle; }

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "refund-or-route-agent"
+version = "0.1.0"
+description = "Multilingual support agent for a second-hand marketplace with a risk-controlled act-or-hand-off gate"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.6", "fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27", "numpy>=1.26", "scipy>=1.11",
+  "scikit-learn>=1.4", "pyyaml>=6", "duckdb>=1.0", "opentelemetry-api>=1.24", "opentelemetry-sdk>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff", "mypy", "types-PyYAML"]
+llm = ["litellm>=1.40"]
+langfuse = ["langfuse>=2.0"]
+
+[project.scripts]
+ror = "ror.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 185
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+per-file-ignores = {"src/ror/world/phrases.py" = ["E501"], "src/ror/lab/report.py" = ["E501"]}
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+files = ["src/ror/core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

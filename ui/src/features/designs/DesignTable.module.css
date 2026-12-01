@@ -1,0 +1,7 @@
+.wrap { overflow-x: auto; }
+.wrap th[scope="row"] { font-weight: 500; color: var(--ink); text-align: left; border-bottom: 1px solid var(--rule-soft); padding: var(--s-2) var(--s-3); }
+.key { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: var(--s-2); vertical-align: middle; }
+.value { display: block; }
+.bar { display: block; height: 4px; background: var(--rule-soft); border-radius: 2px; margin-top: 3px; }
+.bar span { display: block; height: 100%; border-radius: 2px; margin-left: auto; }
+.ours { font-weight: 600; background: color-mix(in srgb, var(--acted-soft) 45%, transparent); }
