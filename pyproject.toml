@@ -9,7 +9,7 @@ description = "Multilingual support agent for a second-hand marketplace with a r
 requires-python = ">=3.11"
 dependencies = [
   "pydantic>=2.6", "fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27", "numpy>=1.26", "scipy>=1.11",
-  "scikit-learn>=1.4", "pyyaml>=6", "duckdb>=1.0", "opentelemetry-api>=1.24", "opentelemetry-sdk>=1.24",
+  "scikit-learn>=1.4", "pandas>=2.1", "pyyaml>=6", "duckdb>=1.0", "opentelemetry-api>=1.24", "opentelemetry-sdk>=1.24",
 ]
 
 [project.optional-dependencies]
